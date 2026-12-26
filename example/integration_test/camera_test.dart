@@ -13,6 +13,11 @@ import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:video_player/video_player.dart';
 
+/// Every [XFile] these tests read a path from is backed by the file system.
+extension on XFile {
+  String get path => (this as FileSystemXFile).path;
+}
+
 void main() {
   late Directory testDir;
 

@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import 'package:cross_file_io/cross_file_io.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -19,7 +20,13 @@ import 'package:mockito/mockito.dart';
 import 'android_camera_test.mocks.dart';
 
 @GenerateNiceMocks(<MockSpec<dynamic>>[MockSpec<CameraApi>()])
+/// Every [XFile] these tests read a path from is backed by the file system.
+extension on XFile {
+  String get path => (this as FileSystemXFile).path;
+}
+
 void main() {
+  CrossFileIO.registerWith();
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('registers instance', () async {

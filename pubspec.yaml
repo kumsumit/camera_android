@@ -6,8 +6,8 @@ publish_to: none
 version: 0.10.10+1
 
 environment:
-  sdk: ^3.6.0
-  flutter: ">=3.27.0"
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 flutter:
   plugin:
@@ -28,6 +28,7 @@ dependencies:
   stream_transform: ^2.1.1
 
 dev_dependencies:
+  cross_file_io: ^1.0.0
   async: ^2.5.0
   build_runner: ^2.4.11
   flutter_test:
